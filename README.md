@@ -37,7 +37,7 @@ backup. Серверную ОС и сервисы этот репозитори�
 - [wifi-home.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi-home.conf) — Wi-Fi с удалённым доступом к домашней LAN.
 - [wifi-vladimir.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi-vladimir.conf) — Wi-Fi-профиль Владимира для macOS. Правила совпадают с `wifi.conf`, адрес обновления отдельный.
 
-Правки профилей вносите в `.conf` в корне репозитория. Копии в `shadowrocket/` содержат новые `update-url` для перехода со старых ссылок.
+Правки профилей вносите в `.conf` в корне репозитория. Доменные правила добавляйте прямо в нужные конфиги. Используйте `shadowrocket/additional-domains.list` только по прямой просьбе Дмитрия. Копии в `shadowrocket/` содержат новые `update-url` для перехода со старых ссылок.
 
 ## Обновление Shadowrocket и списков
 
