@@ -1,2 +1,2 @@
 t-ru.org
-tracker.opentrackr.org
+opentrackr.org
