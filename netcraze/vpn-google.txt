@@ -14,13 +14,12 @@ firebaseapp.com
 firebaseio.com
 fitbit.com
 g.co
-gemma.ai
 gemini.google
+gemma.ai
 generativeai.google
 ggpht.com
 gmail.com
 goo.gl
-google-analytics.com
 google.com
 google.dev
 google.net
@@ -43,8 +42,9 @@ gvt5.com
 gvt6.com
 gvt7.com
 gvt9.com
+healthapp.google
+labs.google
 notebooklm.google
-pki.goog
 recaptcha.net
 withgoogle.com
 withyoutube.com
