@@ -35,7 +35,7 @@ backup. Серверную ОС и сервисы этот репозитори�
 - [mobile.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/mobile.conf) — мобильная сеть.
 - [wifi.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi.conf) — обычный Wi-Fi, без удалённого доступа к домашней LAN. Локальная LAN идёт напрямую.
 - [wifi-home.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi-home.conf) — Wi-Fi с удалённым доступом к домашней LAN.
-- [wifi-vladimir.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi-vladimir.conf) — Wi-Fi-профиль Владимира для macOS. Правила совпадают с `wifi.conf`, адрес обновления отдельный.
+- [wifi-vladimir.conf](https://raw.githubusercontent.com/bouvreuil34/vpn-configs/main/wifi-vladimir.conf) — Wi-Fi-профиль Владимира для macOS. Отдельный адрес обновления, без личных правил GitHub.
 
 Правки профилей вносите в `.conf` в корне репозитория. Доменные правила добавляйте прямо в нужные конфиги. Используйте `shadowrocket/additional-domains.list` только по прямой просьбе Дмитрия. Копии в `shadowrocket/` содержат новые `update-url` для перехода со старых ссылок.
 
@@ -46,6 +46,10 @@ backup. Серверную ОС и сервисы этот репозитори�
 Чтобы применить изменение `main` сразу: **Настройка → нужный профиль → Обновить**, дождитесь загрузки, затем **Использовать конфигурацию**. Проверьте галочку активного профиля и изменённую строку через **Редактировать обычный текст**; правила можно проверить через **ⓘ → Правило тестирования**. `update-url` задаёт адрес загрузки, но сам по себе не подтверждает, что новая версия загружена и используется.
 
 `no-russia` подключён через `RULE-SET` к [no-russia.list](shadowrocket/no-russia.list): одна запись `DOMAIN-SUFFIX` охватывает домен и его поддомены. В 2.2.90 нативный `DOMAIN-SET` понимает `.domain`, но upstream публикует только обычные имена, `*domain` и `+.domain`; готовые wildcard-варианты практический тест не прошли. Поэтому [скрипт](scripts/update-no-russia.py) без сторонних библиотек преобразует только [upstream hosts.txt](https://raw.githubusercontent.com/dartraiden/no-russia-hosts/master/hosts.txt). [Update no-russia](.github/workflows/update-no-russia.yml) ежедневно получает список и коммитит только его изменения; доступен ручной **Actions → Update no-russia → Run workflow**. Ошибка загрузки, пустой или некорректный список сохраняют предыдущий файл. Домены вручную не копируются; свежие правила попадают в приложение при обновлении конфигурации.
+
+## GitHub в личных профилях
+
+На Wi-Fi выберите турецкий сервер для `PROXY`. Mobile использует группу `Турецкие серверы LTE`. Домены и адреса внешних хранилищ указаны в профилях до общих правил. Для подключений по IP [список сетей](shadowrocket/github-ip.list) содержит снимок [GitHub Meta](https://api.github.com/meta) по указанным в нём категориям. При изменении сетей его нужно обновить. Общие диапазоны облачных платформ и исполнителей Actions целиком не перенаправляются.
 
 ## Правила
 

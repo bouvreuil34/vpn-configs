@@ -18,6 +18,7 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 | Домены `.arpa`, `.lan`, `.local`, затем `localhost` | `DIRECT` |
 | Остальная LAN и служебные IPv4: private, link-local, multicast, loopback, CGNAT и широковещательный адрес | `DIRECT` |
 | Локальные и служебные IPv6: private, link-local, multicast и loopback | `DIRECT` |
+| GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` | `PROXY` (выбранный сервер в Турции) |
 | AWS: `amazonaws.com` и поддомены | `PROXY` |
 | Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены | `PROXY` |
 | App Store / iTunes: `apps.apple.com`, `itunes.apple.com` и все их поддомены | `PROXY` |
