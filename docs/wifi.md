@@ -13,6 +13,7 @@ LAN должна обходить прокси и быть исключена и
 Приоритет исключений и положение IP-правил с `no-resolve` сохраняются. Независимые сервисные блоки и домены внутри них отсортированы по алфавиту; `FINAL` остаётся последним.
 
 - GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` → `PROXY` (выбранный сервер в Турции).
+- Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` → `PROXY`.
 - AWS: `amazonaws.com` и поддомены → `PROXY`.
 - Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены → `PROXY`; эти правила стоят перед общими списками Apple.
 - App Store / iTunes: `apps.apple.com`, `itunes.apple.com` и все их поддомены → `PROXY` перед общими списками Apple; работа App Store после изменений подтверждена пользователем на iPhone.

@@ -43,6 +43,7 @@ Google, Meta, Telegram и весь YouTube всегда идут через VPN 
 | --- | --- |
 | Локальные и служебные домены и адреса | `DIRECT` |
 | GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` | `Турецкие серверы LTE` |
+| Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` | `PROXY` (выбранный сервер) |
 | OpenAI: `cdn.openaimerge.com`, имена с `chatgpt-async-webps-prod-`, затем `geosite-openai.list` | `Турецкие серверы LTE` |
 | `captive.apple.com`, `push.apple.com` и поддомены push | `DIRECT` |
 | Остальной Apple: `Apple_Domain.list` и `Apple.list` | `Обход блокировок` |
