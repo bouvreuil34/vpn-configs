@@ -19,7 +19,7 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 | Остальная LAN и служебные IPv4: private, link-local, multicast, loopback, CGNAT и широковещательный адрес | `DIRECT` |
 | Локальные и служебные IPv6: private, link-local, multicast и loopback | `DIRECT` |
 | GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` | `PROXY` (выбранный сервер в Турции) |
-| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `DIRECT` с базовым Яндекс DNS (`77.88.8.8`) через `[Host]`. Правило охватывает и ЕСИА (`esia.gosuslugi.ru`). |
+| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `DIRECT` с общим для зоны `.ru` правилом Яндекс DNS через HTTPS. Правило охватывает и ЕСИА (`esia.gosuslugi.ru`). |
 | Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` | `PROXY` (выбранный сервер) |
 | AWS: `amazonaws.com` и поддомены | `PROXY` |
 | Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены | `PROXY` |
@@ -57,9 +57,9 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 
 ## DNS и IPv6
 
-Кроме доменов Госуслуг, DIRECT использует системный DNS текущей сети (`dns-server = system`): на внешнем Wi-Fi — DNS этой сети, дома — через Netcraze с настроенными на роутере зарубежными зашифрованными DNS, в мобильной сети — DNS оператора. `dns-direct-system` выключен, чтобы применялись исключения `[Host]`. `dns-fallback-system` и `dns-direct-fallback-proxy` выключены. Отдельный fallback DNS в Shadowrocket не используется. Для DIRECT в самом Shadowrocket отдельный DoH не задан.
+Для прямых подключений к `.ru`, `.рф` (`xn--p1ai`) и `.su` в `[Host]` задан базовый Яндекс DNS через HTTPS (`https://common.dot.dns.yandex.net/dns-query`). Для остальных прямых подключений остаётся системный DNS текущей сети (`dns-server = system`). `dns-direct-system`, `dns-fallback-system` и `dns-direct-fallback-proxy` выключены.
 
-Для доменных VPN-правил с политикой `PROXY` используется стандартное поведение DNS в Shadowrocket. Конкретный DNS resolver на стороне прокси этим конфигом не задаётся.
+Правила `[Rule]` и их порядок сохранены. Если сайт из этих зон попадает под `PROXY` по правилу или подключённому списку, он сохраняет маршрут через VPN и штатное разрешение имени на стороне прокси. В профиле нет принудительного локального разрешения имён для прокси.
 
 IPv6 включён (`ipv6 = true`), предпочтение IPv6 выключено (`prefer-ipv6 = false`), ответы с частными IP разрешены (`private-ip-answer = true`).
 

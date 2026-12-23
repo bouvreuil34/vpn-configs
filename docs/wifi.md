@@ -13,7 +13,7 @@ LAN должна обходить прокси и быть исключена и
 Приоритет исключений и положение IP-правил с `no-resolve` сохраняются. Независимые сервисные блоки и домены внутри них отсортированы по алфавиту; `FINAL` остаётся последним.
 
 - GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` → `PROXY` (выбранный сервер в Турции).
-- Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) → `DIRECT` с базовым Яндекс DNS (`77.88.8.8`) через `[Host]`. Правило охватывает и ЕСИА (`esia.gosuslugi.ru`).
+- Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) → `DIRECT` с общим для зоны `.ru` правилом Яндекс DNS через HTTPS. Правило охватывает и ЕСИА (`esia.gosuslugi.ru`).
 - Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` → `PROXY`.
 - AWS: `amazonaws.com` и поддомены → `PROXY`.
 - Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены → `PROXY`; эти правила стоят перед общими списками Apple.
@@ -38,9 +38,11 @@ LAN должна обходить прокси и быть исключена и
 
 `DOMAIN-KEYWORD,chatgpt-async-webps-prod-,PROXY` охватывает динамические имена ChatGPT в `webpubsub.azure.com`. В [конвертере Master-Yoba](https://github.com/Master-Yoba/shadowrocket-rules/blob/main/parse.py) `domain_regex` превращается в `URL-REGEX`; исходный шаблон имени не соответствует полному HTTPS/WSS URL и не заменяет доменное правило для TLS-трафика. Дополнение работает по имени хоста без MITM; остальные домены Azure целиком через PROXY не направляются.
 
-DNS совпадает с `wifi-home.conf`: кроме доменов Госуслуг, DIRECT использует системный DNS текущей сети (`dns-server = system`). Дома запросы идут через Netcraze с настроенными на роутере зарубежными зашифрованными DNS; в другой Wi-Fi-сети — к её DNS, в мобильной сети — к DNS оператора. `dns-direct-system` выключен, чтобы применялись исключения `[Host]`. `dns-fallback-system` и `dns-direct-fallback-proxy` выключены. Отдельный fallback DNS в Shadowrocket не используется. Для DIRECT в самом Shadowrocket отдельный DoH не задан.
+Для прямых подключений к `.ru`, `.рф` (`xn--p1ai`) и `.su` в `[Host]` задан базовый Яндекс DNS через HTTPS (`https://common.dot.dns.yandex.net/dns-query`). Для остальных прямых подключений остаётся системный DNS текущей сети (`dns-server = system`). `dns-direct-system`, `dns-fallback-system` и `dns-direct-fallback-proxy` выключены.
 
-Для доменных VPN-правил с политикой `PROXY` используется стандартное поведение DNS в Shadowrocket. Конкретный DNS resolver на стороне прокси конфигом не задаётся. IPv6 совпадает с `wifi-home.conf`.
+Правила `[Rule]` и их порядок сохранены. Если сайт из этих зон попадает под `PROXY` по правилу или подключённому списку, он сохраняет маршрут через VPN и штатное разрешение имени на стороне прокси. В профиле нет принудительного локального разрешения имён для прокси.
+
+IPv6 совпадает с `wifi-home.conf`.
 
 Для домашнего Wi-Fi профиль можно выбирать автоматически через Shadowrocket Scene по SSID домашней сети.
 
