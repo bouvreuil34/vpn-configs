@@ -19,7 +19,7 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 | Остальная LAN и служебные IPv4: private, link-local, multicast, loopback, CGNAT и широковещательный адрес | `DIRECT` |
 | Локальные и служебные IPv6: private, link-local, multicast и loopback | `DIRECT` |
 | GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` | `PROXY` (выбранный сервер в Турции) |
-| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `Российские серверы WiFi` (`url-test` по задержке до `https://ya.ru/favicon.ico` каждые 120 с, тайм-аут 4 с). Из подписки `Платный VPN` по именам выбираются российские узлы без LTE и без пометки «Авто». |
+| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `Российские серверы WiFi` (`url-test` по задержке до `https://www.gosuslugi.ru/` каждые 120 с, тайм-аут 4 с). Из подписки `Платный VPN` по именам выбираются российские узлы без LTE и без пометки «Авто». |
 | Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` | `PROXY` (выбранный сервер) |
 | AWS: `amazonaws.com` и поддомены | `PROXY` |
 | Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены | `PROXY` |
