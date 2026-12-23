@@ -4,7 +4,7 @@
 
 `wifi-home.conf` используется на Wi-Fi вне домашней сети и обеспечивает удалённый доступ к `192.168.168.0/24` через `Домашний роутер`.
 
-Wi-Fi работает по модели **DIRECT по умолчанию**. Через PROXY идут только явно перечисленные сервисы и проблемные ресурсы. Российские домены и IP без совпадения с явными VPN-правилами идут DIRECT; правила `GEOIP,RU` и `geosite-category-ru` не используются. Выделенная российская группа обслуживает только Госуслуги. Последнее правило — `FINAL,DIRECT`.
+Wi-Fi работает по модели **DIRECT по умолчанию**. Через PROXY идут только явно перечисленные сервисы и проблемные ресурсы. Российские домены и IP без совпадения с явными VPN-правилами идут DIRECT; правила `GEOIP,RU` и `geosite-category-ru` не используются. Последнее правило — `FINAL,DIRECT`.
 
 ## Маршрутизация
 
@@ -19,7 +19,7 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 | Остальная LAN и служебные IPv4: private, link-local, multicast, loopback, CGNAT и широковещательный адрес | `DIRECT` |
 | Локальные и служебные IPv6: private, link-local, multicast и loopback | `DIRECT` |
 | GitHub, включая Git, API, Pages, Packages, Actions, Copilot и [сети GitHub](../shadowrocket/github-ip.list) с `no-resolve` | `PROXY` (выбранный сервер в Турции) |
-| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `Российские серверы WiFi` (`url-test` по задержке до `https://www.gosuslugi.ru/` каждые 120 с, тайм-аут 4 с). Из подписки `Платный VPN` по именам выбираются российские узлы без LTE и без пометки «Авто». |
+| Госуслуги (`gosuslugi.ru`, `gu-st.ru` и все их поддомены) | `DIRECT` с базовым Яндекс DNS (`77.88.8.8`) через `[Host]`. Правило охватывает и ЕСИА (`esia.gosuslugi.ru`). |
 | Notion, включая поддомены, файлы и [выделенные сети IPv4 и IPv6](https://www.notion.com/help/allowlist-ip) с `no-resolve` | `PROXY` (выбранный сервер) |
 | AWS: `amazonaws.com` и поддомены | `PROXY` |
 | Исключения iCloud и связанных сервисов Apple: `apple-cloudkit.com`, `apple-dns.net`, `apple-livephotoskit.com`, `cdn-apple.com`, `gc.apple.com`, `icloud-content.com`, `icloud.com`, `iwork.apple.com` и их поддомены | `PROXY` |
@@ -57,9 +57,9 @@ Wi-Fi работает по модели **DIRECT по умолчанию**. Ч�
 
 ## DNS и IPv6
 
-DIRECT использует системный DNS текущей сети (`dns-server = system`): на внешнем Wi-Fi — DNS этой сети, дома — через Netcraze с настроенными на роутере зарубежными зашифрованными DNS, в мобильной сети — DNS оператора. `dns-direct-system` включён, `dns-fallback-system` и `dns-direct-fallback-proxy` выключены. Отдельный fallback DNS в Shadowrocket не используется. Для DIRECT в самом Shadowrocket отдельный DoH не задан.
+Кроме доменов Госуслуг, DIRECT использует системный DNS текущей сети (`dns-server = system`): на внешнем Wi-Fi — DNS этой сети, дома — через Netcraze с настроенными на роутере зарубежными зашифрованными DNS, в мобильной сети — DNS оператора. `dns-direct-system` выключен, чтобы применялись исключения `[Host]`. `dns-fallback-system` и `dns-direct-fallback-proxy` выключены. Отдельный fallback DNS в Shadowrocket не используется. Для DIRECT в самом Shadowrocket отдельный DoH не задан.
 
-Для доменных VPN-правил с политиками `PROXY` и `Российские серверы WiFi` используется стандартное поведение DNS в Shadowrocket. Конкретный DNS resolver на стороне прокси этим конфигом не задаётся.
+Для доменных VPN-правил с политикой `PROXY` используется стандартное поведение DNS в Shadowrocket. Конкретный DNS resolver на стороне прокси этим конфигом не задаётся.
 
 IPv6 включён (`ipv6 = true`), предпочтение IPv6 выключено (`prefer-ipv6 = false`), ответы с частными IP разрешены (`private-ip-answer = true`).
 
